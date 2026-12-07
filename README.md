@@ -19,7 +19,17 @@ Ce projet fait partie de ma formation OpenClassrooms "Développeur d'application
 
 Il faut avoir Python installé (version 3).
 
-Depuis le dossier `tournoi_echecs`, lancer :
+Depuis le dossier `tournoi_echecs`, créer un environnement virtuel et installer les dépendances (Windows) :
+
+```
+python -m venv venv
+venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+Sur Mac ou Linux, la deuxième commande est `source venv/bin/activate`.
+
+Puis lancer :
 
 ```
 python main.py
@@ -36,9 +46,18 @@ Un menu s'affiche dans le terminal. Il suffit de taper le numéro de l'action vo
 5. Saisir les résultats du round en cours
 6. Clôturer le round en cours
 7. Rapports (consulter les joueurs, les tournois, les détails et les résultats)
-8. Quitter (sauvegarde automatique avant de fermer)
+8. Quitter
 
-Les données sont sauvegardées automatiquement dans `joueurs.json` et `tournois.json`, et rechargées à chaque relancement du programme.
+Les options 3 à 6 s'appliquent au dernier tournoi créé.
+
+Règles à respecter :
+
+- l'identifiant d'échecs est composé de 2 lettres et 5 chiffres, et il est unique ;
+- il faut un nombre pair de joueurs pour lancer un round ;
+- un résultat se saisit avec 1 (victoire du premier joueur), 2 (victoire du second) ou 3 (match nul) ;
+- un round doit être clôturé avant de lancer le suivant.
+
+Les données sont sauvegardées après chaque modification dans `joueurs.json` et `tournois.json`, et rechargées à chaque relancement du programme. Le dépôt contient 8 joueurs fictifs pour essayer le programme.
 
 ## Organisation du code
 
@@ -62,8 +81,8 @@ Le rapport de vérification flake8 (aucune erreur détectée) est disponible dan
 Pour générer un nouveau rapport après une modification du code, installer les outils nécessaires puis lancer flake8 avec le plugin HTML, depuis le dossier `tournoi_echecs` :
 
 ```
-pip install flake8 flake8-html
-flake8 --max-line-length=119 --format=html --htmldir=flake8_rapport .
+pip install -r requirements.txt
+flake8 --max-line-length=119 --exclude=venv,flake8_rapport --format=html --htmldir=flake8_rapport .
 ```
 
 Si la commande ne produit aucun message, c'est qu'aucune erreur n'a été trouvée. Le nouveau rapport est alors disponible dans `flake8_rapport/index.html`.
