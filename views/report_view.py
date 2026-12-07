@@ -34,7 +34,7 @@ def show_tournament_players_report(tournament):
     print(f"\n--- Joueurs de {tournament.name} ---")
     joueurs_tries = sorted(tournament.players, key=get_last_name)
     for player in joueurs_tries:
-        print(player)
+        print(f"{player} - {tournament.get_points(player)} pts")
 
 
 def show_tournament_rounds_report(tournament):

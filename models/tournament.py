@@ -56,7 +56,13 @@ class Tournament:
         return paires
 
     def get_points(self, player):
-        return player.points
+        total = 0
+        for round_ in self.rounds:
+            for match in round_.matches:
+                for joueur, score in match:
+                    if joueur == player:
+                        total = total + score
+        return total
 
     def start_next_round(self):
         if self.is_finished():

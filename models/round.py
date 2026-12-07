@@ -18,14 +18,8 @@ class Round:
         return match
 
     def record_result(self, match, score1, score2):
-        joueur1 = match[0][0]
-        joueur2 = match[1][0]
-
         match[0][1] = score1
         match[1][1] = score2
-
-        joueur1.add_points(score1)
-        joueur2.add_points(score2)
 
     def close(self):
         self.end_datetime = datetime.now().strftime("%d/%m/%Y %H:%M:%S")

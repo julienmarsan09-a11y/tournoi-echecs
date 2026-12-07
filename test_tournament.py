@@ -35,8 +35,8 @@ for match in round_1.matches:
 round_1.close()
 
 print("\nClassement après le round 1 :")
-for joueur in sorted(joueurs, key=lambda j: j.points, reverse=True):
-    print(f"  {joueur}")
+for joueur in sorted(joueurs, key=tournoi.get_points, reverse=True):
+    print(f"  {joueur} - {tournoi.get_points(joueur)} pts")
 
 round_2 = tournoi.start_next_round()
 print(f"\n{round_2.name} - appariement par points (sans revanche) :")
@@ -50,5 +50,5 @@ round_2.close()
 
 print(f"\nTournoi terminé ? {tournoi.is_finished()}")
 print("Classement final :")
-for joueur in sorted(joueurs, key=lambda j: j.points, reverse=True):
-    print(f"  {joueur}")
+for joueur in sorted(joueurs, key=tournoi.get_points, reverse=True):
+    print(f"  {joueur} - {tournoi.get_points(joueur)} pts")
