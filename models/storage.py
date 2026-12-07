@@ -1,7 +1,6 @@
 import json
 from models.player import creer_joueur_depuis_dict
 from models.tournament import creer_tournoi_depuis_dict
-from views.error_view import show_error
 
 
 def save_players(players):
@@ -23,7 +22,7 @@ def load_players():
 
         return players
     except FileNotFoundError:
-        show_error("La liste des joueurs n'existe pas")
+        # Premier lancement : le fichier n'existe pas encore
         return []
 
 
@@ -45,5 +44,4 @@ def load_tournaments(players):
             tournaments.append(creer_tournoi_depuis_dict(dico, players))
         return tournaments
     except FileNotFoundError:
-        show_error("La liste des tournois n'existe pas encore")
         return []

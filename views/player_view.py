@@ -1,18 +1,6 @@
 from views.error_view import show_error
 
 
-def show_menu():
-    print("\n--- Menu principal ---")
-    print("1. Ajouter un joueur")
-    print("2. Créer un tournoi")
-    print("3. Ajouter des joueurs au tournoi")
-    print("4. Lancer le round suivant")
-    print("5. Saisir les resultats du round en cours")
-    print("6. Cloturer le round en cours")
-    print("7. Rapports")
-    print("8. Quitter")
-
-
 def ask_player_info():
     print("\n--- Ajout d'un joueur ---")
     last_name = input("Nom de famille : ")

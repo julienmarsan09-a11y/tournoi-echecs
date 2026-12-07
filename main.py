@@ -1,5 +1,5 @@
 from models.storage import save_players, load_players, save_tournaments, load_tournaments
-from views.player_view import show_menu
+from views.menu_view import show_menu, ask_choice, show_goodbye
 from views.error_view import show_error
 from controllers.player_controller import add_player
 from controllers.tournament_controller import create_tournament, add_players_to_tournament
@@ -18,7 +18,7 @@ def sauvegarder():
 def main():
     while True:
         show_menu()
-        choice = input("Votre choix : ")
+        choice = ask_choice()
 
         if choice == "1":
             add_player(players)
@@ -51,15 +51,11 @@ def main():
         elif choice == "7":
             afficher_rapports(players, tournaments)
         elif choice == "8":
-            print("\nAu revoir !")
             sauvegarder()
+            show_goodbye()
             break
         else:
             show_error("Choix invalide, réessayez.")
-
-    print(f"\nNombre de joueurs enregistrés : {len(players)}")
-    for player in players:
-        print(player)
 
 
 if __name__ == "__main__":

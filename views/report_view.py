@@ -1,6 +1,3 @@
-from views.round_view import show_matches
-
-
 def get_last_name(player):
     return player.last_name
 
@@ -28,6 +25,8 @@ def show_tournament_details(tournament):
     print(f"Lieu : {tournament.location}")
     print(f"Date de debut : {tournament.start_date}")
     print(f"Date de fin : {tournament.end_date}")
+    print(f"Tour actuel : {tournament.current_round}/{tournament.number_of_rounds}")
+    print(f"Description : {tournament.description}")
 
 
 def show_tournament_players_report(tournament):
@@ -40,7 +39,17 @@ def show_tournament_players_report(tournament):
 def show_tournament_rounds_report(tournament):
     print(f"\n--- Tours et matchs de {tournament.name} ---")
     for round_ in tournament.rounds:
-        show_matches(round_)
+        print(f"\n{round_.name}")
+        print(f"Début : {round_.start_datetime}")
+        if round_.end_datetime is None:
+            print("Fin : en cours")
+        else:
+            print(f"Fin : {round_.end_datetime}")
+
+        for match in round_.matches:
+            joueur1, score1 = match[0]
+            joueur2, score2 = match[1]
+            print(f"  {joueur1} {score1} - {score2} {joueur2}")
 
 
 def show_reports_menu():

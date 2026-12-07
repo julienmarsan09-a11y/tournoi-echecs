@@ -10,8 +10,8 @@ from views.error_view import show_error
 
 
 def create_tournament(tournaments):
-    name, location, start_date, end_date = ask_tournament_info()
-    tournament = Tournament(name, location, start_date, end_date)
+    name, location, start_date, end_date, number_of_rounds, description = ask_tournament_info()
+    tournament = Tournament(name, location, start_date, end_date, number_of_rounds, description)
     tournaments.append(tournament)
     show_tournament_created(tournament)
 

@@ -8,13 +8,14 @@ from views.report_view import (
     show_tournament_rounds_report,
 )
 from views.error_view import show_error
+from views.menu_view import ask_choice
 from models.tournament import trouver_tournoi_par_nom
 
 
 def afficher_rapports(players, tournaments):
     while True:
         show_reports_menu()
-        choice = input("Votre choix : ")
+        choice = ask_choice()
 
         if choice == "1":
             show_players_report(players)
