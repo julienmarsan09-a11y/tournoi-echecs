@@ -1,0 +1,4 @@
+# Le programme n'utilise que la bibliothèque standard de Python.
+# Les paquets ci-dessous servent à générer le rapport flake8.
+flake8
+flake8-html

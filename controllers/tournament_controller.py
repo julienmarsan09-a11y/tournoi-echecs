@@ -16,7 +16,7 @@ def create_tournament(tournaments):
     show_tournament_created(tournament)
 
 
-def add_players_to_tournament(tournament, players):
+def add_players_to_tournament(tournament, players, sauvegarder):
     while True:
         chess_id = ask_chess_id_to_add()
         if chess_id == "fin":
@@ -28,4 +28,5 @@ def add_players_to_tournament(tournament, players):
             show_error("Aucun joueur trouve avec cet identifiant.")
         else:
             tournament.add_player(player)
+            sauvegarder()
             show_player_added_to_tournament(player)

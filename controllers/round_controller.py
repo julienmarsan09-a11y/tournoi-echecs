@@ -6,12 +6,13 @@ def lancer_round(tournament):
     show_matches(round)
 
 
-def saisir_resultats(round):
+def saisir_resultats(round, sauvegarder):
     for match in round.matches:
         joueur1 = match[0][0]
         joueur2 = match[1][0]
         score1, score2 = ask_match_result(joueur1, joueur2)
         round.record_result(match, score1, score2)
+        sauvegarder()
 
 
 def cloturer_round(round):
