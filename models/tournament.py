@@ -64,17 +64,33 @@ class Tournament:
                         total = total + score
         return total
 
+    def contient_revanche(self, paires):
+        for joueur1, joueur2 in paires:
+            if self.deja_joue_ensemble(joueur1, joueur2):
+                return True
+        return False
+
+    def chercher_paires(self):
+        for essai in range(1000):
+            joueurs = list(self.players)
+            # Le mélange départage au hasard les joueurs à égalité
+            random.shuffle(joueurs)
+            # Après 500 essais sans solution, on ne suit plus le classement
+            if essai < 500:
+                joueurs.sort(key=self.get_points, reverse=True)
+
+            paires = self.creer_les_paires(joueurs)
+            if not self.contient_revanche(paires):
+                return paires
+
+        # Revanche inévitable (plus de tours que d'adversaires possibles)
+        return paires
+
     def start_next_round(self):
         if self.is_finished():
             raise ValueError("Le tournoi est deja termine.")
 
-        if len(self.rounds) == 0:
-            joueurs_dans_l_ordre = list(self.players)
-            random.shuffle(joueurs_dans_l_ordre)
-        else:
-            joueurs_dans_l_ordre = sorted(self.players, key=self.get_points, reverse=True)
-
-        paires = self.creer_les_paires(joueurs_dans_l_ordre)
+        paires = self.chercher_paires()
 
         nouveau_round = Round(f"Round {self.current_round + 1}")
         for joueur1, joueur2 in paires:
