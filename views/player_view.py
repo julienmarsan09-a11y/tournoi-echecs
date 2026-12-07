@@ -23,7 +23,13 @@ def ask_player_info():
             break
         else:
             show_error("Format invalide, veuillez reessayer.")
-    chess_id = input("Identifiant national d'échecs (ex: AB12345) : ")
+    while True:
+        chess_id = input("Identifiant national d'échecs (ex: AB12345) : ").upper()
+        # 2 lettres puis 5 chiffres
+        if len(chess_id) == 7 and chess_id[:2].isalpha() and chess_id[2:].isdigit():
+            break
+        else:
+            show_error("Il faut 2 lettres suivies de 5 chiffres.")
 
     return last_name, first_name, birth_date, chess_id
 

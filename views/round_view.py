@@ -1,3 +1,6 @@
+from views.error_view import show_error
+
+
 def show_matches(round):
     print(f"\n--- {round.name} ---")
 
@@ -8,9 +11,20 @@ def show_matches(round):
 
 
 def ask_match_result(joueur1, joueur2):
-    score1 = float(input(f"Score de {joueur1.first_name} {joueur1.last_name} (1 / 0.5 / 0) :"))
-    score2 = float(input(f"Score de {joueur2.first_name} {joueur2.last_name} (1 / 0.5 / 0) :"))
-    return score1, score2
+    print(f"\n{joueur1} vs {joueur2}")
+    print(f"1. Victoire de {joueur1.first_name} {joueur1.last_name}")
+    print(f"2. Victoire de {joueur2.first_name} {joueur2.last_name}")
+    print("3. Match nul")
+    while True:
+        choice = input("Résultat : ")
+        if choice == "1":
+            return 1, 0
+        elif choice == "2":
+            return 0, 1
+        elif choice == "3":
+            return 0.5, 0.5
+        else:
+            show_error("Tapez 1, 2 ou 3.")
 
 
 def show_round_closed(round):

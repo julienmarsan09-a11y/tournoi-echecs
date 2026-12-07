@@ -21,6 +21,13 @@ class Round:
         match[0][1] = score1
         match[1][1] = score2
 
+    def is_complete(self):
+        # Un match joué donne toujours 1 point au total (1 + 0 ou 0.5 + 0.5)
+        for match in self.matches:
+            if match[0][1] + match[1][1] != 1:
+                return False
+        return True
+
     def close(self):
         self.end_datetime = datetime.now().strftime("%d/%m/%Y %H:%M:%S")
 
